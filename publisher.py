@@ -58,7 +58,7 @@ def publish(files, message):
     if not remote_url():
         return {"pushed": False, "confirmed": False, "commit": sha,
                 "detail": "committed %s locally; no remote configured" % sha}
-    code, out = _run(["git", "push"], timeout=180)
+    code, out = _run(["git", "push", "-u", "origin", "HEAD"], timeout=180)
     if code != 0:
         return {"pushed": False, "confirmed": False, "commit": sha,
                 "detail": "push failed (saved locally as %s): %s"
