@@ -25,7 +25,7 @@ def result_line(payload):
     print("@@AGENT_RESULT " + json.dumps(payload, ensure_ascii=False))
 
 
-def coverage_report(report, path="reports/source_coverage.md"):
+def coverage_report(report, since_iso=None, path="reports/source_coverage.md"):
     ok = [k for k, v in report.items()
           if not k.startswith("_") and v.get("status") == "ok"]
     failed = [(k, v) for k, v in report.items()
@@ -33,6 +33,8 @@ def coverage_report(report, path="reports/source_coverage.md"):
     tot = report.get("_totals", {})
     lines = ["# Source coverage report", "",
              "Generated: %s" % datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "Collection window: items dated since %s (undated listing items kept)"
+             % (since_iso[:10] if since_iso else "beginning"),
              "Items collected: %s (raw) -> %s (deduped)"
              % (tot.get("raw"), tot.get("deduped")), "",
              "## Working sources (%d)" % len(ok), ""]
@@ -124,7 +126,7 @@ def generate_post(args):
             log("Step 2/8: collected %d items (%d raw) from %d/%d sources"
                 % (report["_totals"]["deduped"], report["_totals"]["raw"],
                    ok_n, len(collector.SOURCES)))
-            cov = coverage_report(report)
+            cov = coverage_report(report, since_iso)
             log("  coverage report: %s" % cov)
 
             # 3. Freshness filter: skip already-processed ids/hashes.
