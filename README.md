@@ -93,19 +93,17 @@ through Hugging Face; GitHub trending through the official Search API.
 
 ## GitHub Pages setup
 
-The site is prebuilt static HTML in `site/`, so Pages serves it directly:
+The site is prebuilt static HTML in `docs/`, so Pages serves it directly with
+no build step and no Actions workflows:
 
 1. Push this repo to GitHub.
-2. Either (a) keep the included workflow (`.github/workflows/pages.yml` — deploy
-   only, it never runs the agent), with Pages **Source → GitHub Actions**; or
-   (b) set Pages **Source → Deploy from a branch → `main` / `docs`** after
-   pointing `site_dir` at `docs` (or copying `site/` there).
+2. Set Pages **Source → Deploy from a branch → `main` / `docs`**.
 3. Set `site.base_url` in `config.json` to the Pages URL so editions link to
    their public address.
 
-AgentOps scheduling: create a schedule for the agent command
-`python main.py generate-post` (daily). The workflow file must not execute the
-agent — it only uploads `site/`.
+Scheduling lives outside this repo: point your agent system at the command
+`python main.py generate-post` (daily). There is no cron, timer, or scheduled
+workflow in here — see [AGENT_CONTRACT.md](AGENT_CONTRACT.md).
 
 ## Files
 
@@ -116,6 +114,6 @@ agent — it only uploads `site/`.
 - `website.py` — Markdown→HTML, site pages, Atom feed.
 - `publisher.py` — git commit/push with push-confirmed semantics.
 - `config.json` — site, collection window, LLM model/budgets, paths.
-- `content/posts/` — Markdown editions (committed). `site/` — generated site
+- `content/posts/` — Markdown editions (committed). `docs/` — generated site
   (committed). `state/` — JSON memory (committed). `.cache/` — HTTP cache
   (ignored). `reports/source_coverage.md` — per-run source report.
