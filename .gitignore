@@ -1,5 +1,22 @@
+# Secrets: the LLM key lives in .env (git-ignored, never committed).
+# Copy .env.example to .env and fill it in. Any .env* variant is ignored
+# except the committed template.
 .env
+.env.*
+!.env.example
+
+# Local HTTP cache (refreshed every run, machine-specific).
 .cache/
-*.pyc
+
+# Python bytecode and virtualenvs.
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Single-instance lock for generate-post runs.
 .aidaily.lock
+
+# OS / editor noise.
+.DS_Store
+Thumbs.db
