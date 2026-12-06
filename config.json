@@ -26,7 +26,7 @@
   },
   "publishing": {
     "posts_dir": "content/posts",
-    "site_dir": "site",
+    "site_dir": "docs",
     "state_dir": "state",
     "cache_dir": ".cache"
   }
