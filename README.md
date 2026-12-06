@@ -43,7 +43,7 @@ server, no database, no paid services.
 
    ```bash
    git remote add origin git@github.com:USER/ai-daily.git
-   git push -u origin main
+   git push -u origin master
    ```
 
 ## How it works
@@ -97,7 +97,7 @@ The site is prebuilt static HTML in `docs/`, so Pages serves it directly with
 no build step and no Actions workflows:
 
 1. Push this repo to GitHub.
-2. Set Pages **Source → Deploy from a branch → `main` / `docs`**.
+2. Set Pages **Source → Deploy from a branch → `master` / `docs`**.
 3. Set `site.base_url` in `config.json` to the Pages URL so editions link to
    their public address.
 
