@@ -2,7 +2,7 @@
   "site": {
     "title": "AI Daily",
     "tagline": "A concise daily reading on what is changing in artificial intelligence.",
-    "base_url": "https://YOUR_GITHUB_USERNAME.github.io/ai-daily/",
+    "base_url": "https://bbaransahin.github.io/ai-daily/",
     "repo": "",
     "author": "AI Daily editorial agent"
   },
