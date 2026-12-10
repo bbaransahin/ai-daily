@@ -108,8 +108,20 @@ concrete subject beats stock filler. Rules enforced in code (`images.py`):
   caption and concise alt text, and names the story it belongs to.
 - Relevance is judged from grounded metadata (source page, license record) —
   no vision model or extra service runs in this pipeline. The live-edition
-  registry is `content/images.json` (empty = text-only, which is the current
-  state); entries require source/creator/license/caption/alt/story fields.
+  registry is `content/images.json` (optional; absent/empty = automatic path
+  alone, text-only if nothing eligible); entries require
+  source/creator/license/caption/alt/story fields.
+- Bounded automatic discovery for normal future editions (`images.py`):
+  concrete queries grounded in verified retained stories (concept rules +
+  capitalized phrases; generic/ambiguous skipped) → Wikimedia Commons Action
+  API `imageinfo` + reuse metadata (`extmetadata`: description/artist/license;
+  see https://www.mediawiki.org/wiki/API:Imageinfo/en). Exact safe hosts
+  (`commons.wikimedia.org` API, `commons`/`upload.wikimedia.org` downloads,
+  https only, unsafe redirects rejected), allow-listed reusable licenses only
+  (CC0/CC BY/CC BY-SA versioned, public domain; NC/ND/copyrighted/GPL/GFDL/
+  missing rejected, no guessing), raster/size gates (existing ≤2 MB/20 s/
+  magic-byte limits), token-overlap relevance, hedged captions (illustrative,
+  never the specific reported event). Text-only fallback on any shortfall.
 
 ## Editorial structure (v2)
 
@@ -127,9 +139,11 @@ unchanged. `docs/preview/` shows old-vs-new framing on identical facts.
 
 `python3 tools/build_preview.py` rebuilds `docs/preview/` (served by Pages,
 excluded from homepage, archive, and Atom feed): a marked test edition with
-licensed figures plus an old-vs-new framing comparison on identical public
-facts. It never touches `content/posts/`, historical `docs/` pages, or
-`state/`. Regressions: `python3 -m unittest discover -s tests`.
+manual licensed figures plus at least one live automatically discovered figure
+via the same no-registry Commons path used for fresh editions, with an
+old-vs-new framing comparison on identical public facts. It never touches
+`content/posts/`, historical `docs/` pages, or `state/`. Regressions:
+`python3 -m unittest discover -s tests` (48 tests).
 
 ## GitHub Pages setup
 

@@ -1,9 +1,11 @@
 """Build the illustrative Pages preview fixture (docs/preview/).
 
-Reads content/preview/test-edition.md + fixture_images.json, attaches
-license-verified local figures, and writes docs/preview/*.html. Deliberately
-touches NOTHING else: no content/posts, no docs index/archive/feed/posts,
-no state. Run: python3 tools/build_preview.py
+Reads content/preview/test-edition.md + optional fixture_images.json, attaches
+license-verified local figures, runs the same bounded automatic Wikimedia
+Commons discovery used for normal fresh editions (with no registry) on the
+public sample facts, and writes docs/preview/*.html. Deliberately touches
+NOTHING else: no content/posts, no docs index/archive/feed/posts, no state.
+Run: python3 tools/build_preview.py
 """
 import json
 import os
@@ -19,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD_PATH = os.path.join(ROOT, "content", "preview", "test-edition.md")
 MANIFEST_PATH = os.path.join(ROOT, "content", "preview", "fixture_images.json")
 PREVIEW_DIR = os.path.join(ROOT, "docs", "preview")
+ASSETS_DIR = os.path.join(ROOT, "docs", "assets")
 
 BANNER = (
     '<div class="preview-banner" role="note"><strong>Preview — test fixture, '
@@ -49,9 +52,14 @@ COMPARE_HTML = (
 
 
 def load_manifest(path):
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return data.get("images", [])
+    """Optional manual registry; absent/invalid -> [] (auto path stands alone)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return []
+    items = data.get("images", []) if isinstance(data, dict) else []
+    return [it for it in items if isinstance(it, dict)]
 
 
 def ensure_assets(entries):
@@ -62,32 +70,101 @@ def ensure_assets(entries):
     never a misleading substitute image).
     """
     for e in entries:
-        dest = os.path.join(ROOT, e["local_file"])
-        if os.path.exists(dest):
+        local = e.get("local_file", "")
+        dest = local if os.path.isabs(local) else os.path.join(ROOT, local)
+        if dest and os.path.exists(dest):
             with open(dest, "rb") as f:
                 images.validate_raster(f.read())
             continue
-        print("  fetching %s ..." % e["key"])
+        print("  fetching %s ..." % e.get("key", "?"))
         try:
             kind, n = images.fetch_image(e["image_url"], dest)
-            print("  fetched %s (%s, %d bytes)" % (e["key"], kind, n))
+            print("  fetched %s (%s, %d bytes)" % (e.get("key", "?"), kind, n))
         except Exception as exc:  # noqa: BLE001 - graceful text-only fallback
             print("  WARNING: figure '%s' unavailable (%r); text-only fallback"
-                  % (e["key"], exc))
+                  % (e.get("key", "?"), exc))
 
 
 def figure_html(entry):
-    dest = os.path.join(ROOT, entry["local_file"])
-    if not os.path.exists(dest):
+    local = entry.get("local_file", "")
+    dest = local if os.path.isabs(local) else os.path.join(ROOT, local)
+    if not dest or not os.path.exists(dest):
         return ('<p class="img-fallback">Figure unavailable in this preview '
                 '(text-only fallback). Intended visual: %s</p>'
                 % images._html.escape(entry.get("alt", "")))
-    rel = "../" + entry["local_file"].replace(os.path.join("docs", ""),
-                                              "").lstrip("/")
+    base = os.path.basename(dest)
+    rel = "../assets/" + base
     return images.render_figure(entry, rel)
 
 
-def build_page(md_text, entries, title, model):
+def run_auto_discovery(md_text, manual_entries):
+    """Same discovery path as fresh editions, with no registry.
+
+    Grounds queries in the preview's public sample facts, searches Commons
+    via imageinfo+extmetadata, validates licenses/hosts/relevance/raster,
+    downloads to docs/assets/auto-*. Returns (saved_entries, note_html,
+    evidence_lines). On API shortfall returns ([], fallback_note, [blocker]).
+    Never presents a mocked figure as live.
+    """
+    stories = images.stories_from_markdown(md_text)
+    queries = images.extract_queries(stories)
+    print("  auto discovery: %d grounded queries" % len(queries))
+    for q in queries:
+        print("    query %r <- %s" % (q["query"], q["story_title"][:60]))
+    try:
+        found = images.discover_figures(stories, max_figures=2)
+    except Exception as exc:  # noqa: BLE001
+        blocker = "automatic Commons discovery failed: %r" % (exc,)
+        print("  WARNING: " + blocker)
+        note = ('<h3>Automatically discovered illustration</h3>'
+                '<p class="img-fallback">Automatic figure unavailable in this '
+                'build (text-only fallback). %s No mocked figure is shown '
+                'as live.</p>' % images._html.escape(blocker))
+        return [], note, [blocker]
+    manual_pages = {e.get("page_url", "") for e in manual_entries}
+    fresh = [e for e in found if e.get("page_url") not in manual_pages]
+    if not found:
+        blocker = ("Commons API reachable but no high-confidence eligible "
+                   "visual for these queries (licenses/relevance gated); "
+                   "text-only fallback.")
+        print("  " + blocker)
+        note = ('<h3>Automatically discovered illustration</h3>'
+                '<p class="img-fallback">No automatically discovered figure '
+                'met the license/relevance bar in this build (text-only '
+                'fallback). Manual figures above remain. No mocked figure is '
+                'shown as live.</p>')
+        return [], note, [blocker]
+    if not fresh:
+        print("  auto discovery: live matches duplicate manual pages; "
+              "showing live provenance without duplicate files")
+    try:
+        saved = images.download_figures(fresh, ASSETS_DIR, date_prefix="auto")
+    except Exception as exc:  # noqa: BLE001
+        blocker = "automatic figure download failed: %r" % (exc,)
+        print("  WARNING: " + blocker)
+        note = ('<h3>Automatically discovered illustration</h3>'
+                '<p class="img-fallback">%s No mocked figure is shown as '
+                'live.</p>' % images._html.escape(blocker))
+        return [], note, [blocker]
+    for e in saved:
+        print("  auto figure: %s | %s | %s | %s"
+              % (e.get("key"), e.get("license"), e.get("creator", "")[:40],
+                 e.get("page_url")))
+    evidence = ["%s | %s | %s | %s" % (e.get("key"), e.get("license"),
+                                      e.get("creator", "")[:60],
+                                      e.get("page_url")) for e in saved]
+    figs = "".join(figure_html(e) for e in saved)
+    queries_txt = ", ".join(images._html.escape(q["query"]) for q in queries[:5])
+    note = ('<h3>Automatically discovered illustration (same facts)</h3>'
+            '<p>Live automatic path, no manual registry: grounded queries '
+            '(%s) → Commons imageinfo + reuse metadata (license/creator), '
+            'exact safe hosts, raster/size gates. Captions hedge as '
+            'illustrative, never the specific reported event.</p>' % queries_txt
+            + figs)
+    return saved, note, evidence
+
+
+def build_page(md_text, entries, auto_note_html, title, model):
     by_key = {e["key"]: e for e in entries}
     # Swap markers for tokens that survive markdown conversion untouched.
     text = md_text
@@ -101,6 +178,8 @@ def build_page(md_text, entries, title, model):
     if n_left:
         raise RuntimeError("unresolved figure markers: %d" % n_left)
     body_html = body_html.replace("<p>COMPARE::FRAMING</p>", COMPARE_HTML)
+    body_html += ('<h2 id="auto-discovery">Automatic discovery</h2>\n'
+                  + auto_note_html + '\n')
     meta = {"date": "preview", "reading_minutes": "5", "sources": "9"}
     article = website._assemble_article(meta, title, body_html, headings)
     banner_wrap = '<div class="prose">' + BANNER + "</div>"
@@ -108,7 +187,7 @@ def build_page(md_text, entries, title, model):
                          banner_wrap + article, "../", model)
 
 
-def build_index(model):
+def build_index(model, auto_count):
     body = (
         '<div class="prose"><p class="eyebrow">Preview</p><h1>Preview fixtures</h1>'
         '<p class="meta">Test pages only — not official editions.</p>'
@@ -118,7 +197,8 @@ def build_index(model):
         '<ul><li><a href="test-edition.html">New editorial framing + licensed '
         'figures (test fixture)</a> — what-changed lede, story connections, '
         'source-backed comparisons, uncertainties, old-vs-new framing on '
-        'identical facts, three attributed figures.</li></ul></div>'
+        'identical facts, manual figures plus %d automatically discovered '
+        'figure(s) via the live Commons path.</li></ul></div>' % auto_count
     )
     return website._page("Preview fixtures", "AI Daily preview fixtures.",
                          body, "../", model)
@@ -130,17 +210,20 @@ def main():
         model = _json.load(f)["llm"]["model"]
     with open(MD_PATH, encoding="utf-8") as f:
         md_text = f.read()
-    entries = load_manifest(MANIFEST_PATH)
+    manual = load_manifest(MANIFEST_PATH)
     os.makedirs(PREVIEW_DIR, exist_ok=True)
-    ensure_assets(entries)
+    os.makedirs(ASSETS_DIR, exist_ok=True)
+    ensure_assets(manual)
+    saved_auto, auto_note, evidence = run_auto_discovery(md_text, manual)
     title = "AI Daily — Preview: new editorial framing (test fixture)"
     with open(os.path.join(PREVIEW_DIR, "test-edition.html"),
               "w", encoding="utf-8") as f:
-        f.write(build_page(md_text, entries, title, model))
+        f.write(build_page(md_text, manual, auto_note, title, model))
     with open(os.path.join(PREVIEW_DIR, "index.html"),
               "w", encoding="utf-8") as f:
-        f.write(build_index(model))
+        f.write(build_index(model, len(saved_auto)))
     print("preview written to %s" % PREVIEW_DIR)
+    print("auto evidence: %s" % ("; ".join(evidence) if evidence else "(none)"))
 
 
 if __name__ == "__main__":

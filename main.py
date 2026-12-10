@@ -188,6 +188,35 @@ def generate_post(args):
                              "message": msg})
                 return 1
 
+            # Licensed figures (optional manual registry + bounded automatic
+            # Commons discovery). Text-only fallback on any shortfall.
+            try:
+                _stories = [{"title": it.get("title", ""),
+                             "url": it.get("url", ""),
+                             "content": it.get("content", "")}
+                            for it in fresh
+                            if it.get("title") and it.get("url")]
+                _manual = [e for e in images.load_registry()
+                           if e.get("story_url") and e["story_url"] in markdown]
+                _slots = max(0, 3 - len(_manual[:3]))
+                _auto = images.discover_figures(_stories,
+                                                max_figures=min(_slots, 2)) \
+                    if _slots else []
+                _entries = (_manual[:3] + _auto)[:3]
+                if _entries:
+                    _assets = os.path.join(config["publishing"]["site_dir"],
+                                           "assets")
+                    _saved = images.download_figures(_entries, _assets,
+                                                     date_prefix=today)
+                    markdown = images.attach_figures_to_markdown(markdown,
+                                                                _saved)
+                    log("  figures: %d attached (%d manual, %d auto)"
+                        % (len(_saved), len(_manual[:3]), len(_auto)))
+                else:
+                    log("  figures: none eligible (text-only edition)")
+            except Exception as exc:  # noqa: BLE001 - text-only fallback
+                log("  figures unavailable, continuing text-only: %r" % (exc,))
+
             # Title + save.
             import re as _re
             title = "AI Daily — %s" % today

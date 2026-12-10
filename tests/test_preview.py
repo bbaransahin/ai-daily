@@ -35,10 +35,13 @@ class PreviewPageTest(unittest.TestCase):
         self.assertIn("not an official edition", self.html)
         self.assertIn("test fixture", self.html.lower())
 
-    def test_three_attributed_figures_no_hotlinks(self):
-        self.assertEqual(self.html.count('<figure class="edition-figure">'), 3)
-        self.assertEqual(self.html.count("<figcaption>"), 3)
-        self.assertEqual(len(re.findall(r"<img[^>]+>", self.html)), 3)
+    def test_manual_plus_auto_figures_no_hotlinks(self):
+        n_fig = self.html.count('<figure class="edition-figure">')
+        # 3 hand-picked manual figures + at least 1 live auto figure.
+        self.assertGreaterEqual(n_fig, 4, "expected manual(3)+auto(>=1), got %d"
+                                % n_fig)
+        self.assertEqual(self.html.count("<figcaption>"), n_fig)
+        self.assertEqual(len(re.findall(r"<img[^>]+>", self.html)), n_fig)
         self.assertEqual(re.findall(r'<img[^>]+src="https?://[^"]+"', self.html),
                          [])
         for src in re.findall(r'<img[^>]+src="([^"]+)"', self.html):
@@ -51,13 +54,24 @@ class PreviewPageTest(unittest.TestCase):
                        "Aaron Hall", "Ktmartin", "Gwern",
                        "commons.wikimedia.org/wiki/File:"):
             self.assertIn(needle, self.html)
+        # Automatic path provenance on the same page (no registry).
+        self.assertIn("Automatically discovered illustration", self.html)
+        self.assertIn("no manual registry", self.html)
+        self.assertIn("imageinfo", self.html)
+        # At least one live auto figure, hedged (never the specific event).
+        self.assertIn("auto-server-rack.jpg", self.html)
+        self.assertIn("Abigor", self.html)
+        self.assertIn("CC BY-SA 3.0", self.html)
+        self.assertIn("generic subject example", self.html)
+        self.assertIn("not a photo of the specific reported event", self.html)
 
     def test_alt_text_and_story_linkage(self):
         alts = re.findall(r'alt="([^"]+)"', self.html)
-        self.assertEqual(len(alts), 3)
+        n_fig = self.html.count('<figure class="edition-figure">')
+        self.assertEqual(len(alts), n_fig)
         for alt in alts:
             self.assertTrue(5 <= len(alt.split()) <= 30, alt)
-        self.assertEqual(self.html.count("Shown with:"), 3)
+        self.assertEqual(self.html.count("Shown with:"), n_fig)
 
     def test_missing_image_fallback_present(self):
         self.assertIn("onerror=", self.html)
