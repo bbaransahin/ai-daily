@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import collector
 import editor
+import images
 import publisher
 import store
 import website
@@ -168,6 +169,10 @@ def generate_post(args):
             if vrep["issues"]:
                 log("  issues: %s" % "; ".join(vrep["issues"][:5]))
                 markdown = editor.apply_verification(markdown, vrep)
+            # Image policy: the model must not emit images; strip any remote
+            # image markdown to its alt text (text-only fallback). Only local
+            # pipeline-verified assets/... figures are ever rendered.
+            markdown = images.policy_filter(markdown)
             if used_llm and not vrep["issues"]:
                 verdict = editor.llm_verify(client, markdown, evidence)
                 log("  editorial review: %s" % verdict[:200].replace("\n", " "))

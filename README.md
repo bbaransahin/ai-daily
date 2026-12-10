@@ -91,6 +91,46 @@ lightweight HTML extraction of listing links plus article bodies (Anthropic,
 Mistral, Batch, DeepMind podcast, Qwen-fallback). Qwen releases are tracked
 through Hugging Face; GitHub trending through the official Search API.
 
+## Images (licensed figures for new editions)
+
+New editions may carry 1–3 genuinely relevant figures — a useful diagram or a
+concrete subject beats stock filler. Rules enforced in code (`images.py`):
+
+- Only public-domain / open-licensed assets or explicit reuse permission.
+  Original-site Open Graph or feed images are candidates, never permission.
+- No hotlinks: validated raster files (PNG/JPEG/GIF/WebP, magic-byte checked,
+  ≤2 MB, 20 s timeout) are downloaded to Pages-relative `docs/assets/` paths.
+- No arbitrary URL fetch from model output: the model must not emit images
+  (`editor.SYSTEM`, prompt rule); `images.policy_filter()` strips any remote
+  image markdown to its alt text (text-only fallback). Only local
+  `assets/...` figures render, with `onerror` text fallback in the page.
+- Every figure keeps exact source-page, creator, and license links plus a
+  caption and concise alt text, and names the story it belongs to.
+- Relevance is judged from grounded metadata (source page, license record) —
+  no vision model or extra service runs in this pipeline. The live-edition
+  registry is `content/images.json` (empty = text-only, which is the current
+  state); entries require source/creator/license/caption/alt/story fields.
+
+## Editorial structure (v2)
+
+Editions now open with **What changed** (dated, cited) and **How the stories
+connect** (each link citing both sides), use theme sections with concrete
+examples and at least one source-backed comparison each (where sources agree,
+disagree, or measure different things), and close with **What remains
+uncertain / worth watching** (each item naming the missing evidence). Generic
+per-section "Why it matters" boilerplate, hype adjectives without cited
+measurements, and repetition are out; significance must name the practitioner
+decision it changes. Citation, date, and verbatim-overlap verification are
+unchanged. `docs/preview/` shows old-vs-new framing on identical facts.
+
+## Preview fixtures
+
+`python3 tools/build_preview.py` rebuilds `docs/preview/` (served by Pages,
+excluded from homepage, archive, and Atom feed): a marked test edition with
+licensed figures plus an old-vs-new framing comparison on identical public
+facts. It never touches `content/posts/`, historical `docs/` pages, or
+`state/`. Regressions: `python3 -m unittest discover -s tests`.
+
 ## GitHub Pages setup
 
 The site is prebuilt static HTML in `docs/`, so Pages serves it directly with
@@ -111,7 +151,9 @@ workflow in here — see [AGENT_CONTRACT.md](AGENT_CONTRACT.md).
 - `collector.py` — registry, HTTP, feeds, collectors, normalization, dedup.
 - `editor.py` — Meta API client, generation, verification.
 - `store.py` — `.env` loading, JSON state, locks, slugs, reading time.
-- `website.py` — Markdown→HTML, site pages, Atom feed.
+- `website.py` — Markdown→HTML, site pages, Atom feed, figure/preview CSS.
+- `images.py` — licensed-figure policy, raster validation, attribution.
+- `tools/build_preview.py` — rebuilds `docs/preview/` fixtures only.
 - `publisher.py` — git commit/push with push-confirmed semantics.
 - `config.json` — site, collection window, LLM model/budgets, paths.
 - `content/posts/` — Markdown editions (committed). `docs/` — generated site

@@ -229,6 +229,35 @@ JS = """
 })();
 """
 
+# --- Licensed figures, preview fixtures, old-vs-new comparisons ---
+# Appended separately so the base reading theme above stays untouched.
+
+EXTRA_CSS = """
+/* licensed figures (pipeline-verified local assets only, never hotlinks) */
+.edition-figure,.md-figure{margin:1.8rem 0;padding:0}
+.edition-figure img,.md-figure img{max-width:100%;height:auto;border-radius:6px;
+  display:block;margin:0 auto}
+.edition-figure figcaption{font-family:var(--sans);font-size:.82rem;
+  line-height:1.6;color:var(--muted);margin-top:.6rem}
+.edition-figure .fig-story{display:block;margin-top:.25rem}
+.edition-figure .fig-credit{display:block;margin-top:.25rem}
+.img-fallback{font-family:var(--sans);font-size:.85rem;color:var(--muted);
+  border:1px dashed var(--faint);border-radius:6px;padding:.8rem 1rem;
+  display:block}
+/* preview fixture banner: high-contrast in both themes */
+.preview-banner{font-family:var(--sans);font-size:.9rem;line-height:1.6;
+  color:var(--ink);background:var(--card);border:2px solid var(--accent);
+  border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
+/* old-vs-new framing comparison: side by side on desktop, stacked on mobile */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1.5rem}
+.compare-old,.compare-new{border:1px solid var(--line);border-radius:8px;
+  padding:1rem;font-size:.92em}
+.compare-old h4,.compare-new h4{font-family:var(--sans);font-size:.85rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  margin:0 0 .6rem}
+@media(max-width:37.5rem){.compare{grid-template-columns:1fr}}
+"""
+
 # Early theme restore (runs before paint, avoids a light/dark flash).
 THEME_BOOT = """
 <script>(function(){try{var m=localStorage.getItem("aidaily-theme");
@@ -287,11 +316,33 @@ def _slugify(text):
     return slug[:60] or "section"
 
 
+_IMG_FALLBACK_JS = (
+    "(function(el){var s=document.createElement('span');"
+    "s.className='img-fallback';"
+    "s.textContent=el.alt||'Image unavailable';"
+    "el.replaceWith(s);})(this)"
+)
+
+
+def _img_tag(alt, src):
+    # Local pipeline-verified assets only (see images.policy_filter);
+    # onerror swaps a broken image for its alt text (text-only fallback).
+    return ('<img src="%s" alt="%s" loading="lazy" decoding="async" '
+            'onerror="%s">'
+            % (html.escape(src, quote=True), html.escape(alt, quote=True),
+               _IMG_FALLBACK_JS))
+
+
+_BLOCK_IMG_RE = re.compile(r"^!\[([^\]]*)\]\(\s*([^)\s]+)[^)]*\)\s*$")
+
+
 def _inline(text):
     text = html.escape(text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"!\[([^\]]*)\]\(\s*([^)\s]+)[^)]*\)",
+                  lambda m: _img_tag(m.group(1), m.group(2)), text)
     text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"(?<![\"'=])(https?://[^\s<)]+)", r'<a href="\1">\1</a>', text)
     return text
@@ -378,6 +429,14 @@ def markdown_to_html(md):
             close_blocks()
             out.append("<hr>")
             continue
+        mimg = _BLOCK_IMG_RE.match(s.strip())
+        if mimg and not para:
+            flush_para()
+            close_blocks()
+            out.append('<figure class="md-figure">'
+                       + _img_tag(mimg.group(1), mimg.group(2))
+                       + "</figure>")
+            continue
         para.append(s.strip())
     flush_para()
     close_blocks()
@@ -434,8 +493,8 @@ def _page(title, desc, body, root, model, current=""):
     if current in cur:
         cur[current] = ' aria-current="page"'
     return BASE.format(title=html.escape(title), desc=html.escape(desc),
-                       css=CSS, js=JS, boot=THEME_BOOT, root=root, body=body,
-                       model=html.escape(model),
+                       css=CSS + EXTRA_CSS, js=JS, boot=THEME_BOOT, root=root,
+                       body=body, model=html.escape(model),
                        cur_latest=cur["latest"], cur_archive=cur["archive"],
                        cur_method=cur["method"])
 

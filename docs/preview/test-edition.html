@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily — Preview: new editorial framing (test fixture) — AI Daily</title>
+<meta name="description" content="Preview fixture: new editorial framing.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+
+<script>(function(){try{var m=localStorage.getItem("aidaily-theme");
+if(m==="light"||m==="dark"){document.documentElement.setAttribute("data-theme",m);}}catch(e){}})();</script>
+
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#fbfaf7; --ink:#211e19; --muted:#6f6a60; --faint:#a8a29a;
+  --accent:#0b5fff; --accent-ink:#0b5fff;
+  --line:#e7e1d6; --card:#ffffff; --code-bg:rgba(127,127,127,.12);
+  --measure:42rem; --rail:15rem;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --fs:1.075rem;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#141311; --ink:#e9e5dc; --muted:#a39d90; --faint:#6b655b;
+    --accent:#8ab4ff; --accent-ink:#8ab4ff;
+    --line:#292622; --card:#1c1a17;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --paper:#fbfaf7; --ink:#211e19; --muted:#6f6a60; --faint:#a8a29a;
+  --accent:#0b5fff; --accent-ink:#0b5fff;
+  --line:#e7e1d6; --card:#ffffff;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141311; --ink:#e9e5dc; --muted:#a39d90; --faint:#6b655b;
+  --accent:#8ab4ff; --accent-ink:#8ab4ff;
+  --line:#292622; --card:#1c1a17;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);
+  font:400 var(--fs)/1.8 var(--serif);margin:0;padding:0;
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+
+/* reading progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:0%;
+  background:var(--accent);z-index:50}
+
+/* header */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);
+  padding:.5rem 1rem;z-index:99;font-family:var(--sans);font-size:.85rem}
+.skip:focus{left:0}
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .inner{max-width:calc(var(--measure) + var(--rail) + 4rem);
+  margin:0 auto;padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;
+  align-items:baseline;gap:.4rem 1rem}
+.brand{font:700 1.05rem/1.2 var(--sans);color:var(--ink);text-decoration:none;
+  letter-spacing:.01em}
+.brand small{display:block;font:400 .78rem/1.4 var(--sans);color:var(--muted)}
+.topnav{font-family:var(--sans);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+.topnav a{color:var(--muted);text-decoration:none;padding:.35rem .1rem}
+.topnav a:hover,.topnav a[aria-current="page"]{color:var(--accent-ink)}
+.controls{margin-left:auto;display:flex;gap:.4rem;align-items:center}
+.controls button{font-family:var(--sans);font-size:.82rem;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.38rem .8rem;cursor:pointer;min-height:2.4rem}
+.controls button:hover{color:var(--ink);border-color:var(--faint)}
+.controls button:focus-visible,.topnav a:focus-visible{outline:2px solid var(--accent);
+  outline-offset:2px}
+
+/* layout: single column on mobile, rail + measure on desktop */
+.layout{max-width:calc(var(--measure) + var(--rail) + 4rem);margin:0 auto;
+  padding:2rem 1.25rem 4rem}
+.prose{max-width:var(--measure);margin:0 auto}
+.with-rail{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:62rem){
+  .with-rail{grid-template-columns:minmax(0,var(--measure)) var(--rail);
+    justify-content:center;column-gap:3.5rem}
+  .with-rail .prose{margin:0}
+}
+.rail{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.rail .sticky{position:sticky;top:1.5rem}
+.rail h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--faint);margin:0 0 .6rem}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:.35rem 0;line-height:1.45}
+.rail a{color:var(--muted);text-decoration:none}
+.rail a:hover{color:var(--accent-ink)}
+.toc-mobile{display:block;margin:0 0 1.5rem;font-family:var(--sans)}
+.toc-mobile summary{cursor:pointer;color:var(--muted);font-size:.88rem;
+  padding:.6rem 0;min-height:2.75rem}
+.toc-mobile ol{list-style:none;margin:.2rem 0 0;padding:0 0 .5rem}
+.toc-mobile li{margin:.4rem 0;font-size:.9rem}
+.toc-mobile a{color:var(--accent-ink);text-decoration:none}
+@media(min-width:62rem){.toc-mobile{display:none}}
+@media(max-width:61.99rem){.rail{display:none}}
+
+/* article typography */
+.eyebrow{font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);margin:0 0 .8rem}
+h1{font-family:var(--sans);font-weight:650;font-size:1.9rem;line-height:1.25;
+  letter-spacing:-.01em;margin:.2rem 0 1rem;max-width:36rem}
+h2{font-family:var(--sans);font-weight:650;font-size:1.3rem;line-height:1.35;
+  margin:2.6rem 0 .8rem;letter-spacing:-.005em}
+h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:2rem 0 .6rem}
+h2 .anchor,h3 .anchor{color:var(--faint);text-decoration:none;font-weight:400;
+  margin-left:.5rem;opacity:0}
+h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
+.meta{color:var(--muted);font-family:var(--sans);font-size:.88rem;margin:0 0 2rem}
+.meta time{color:var(--muted)}
+p{margin:0 0 1.3rem}
+a{color:var(--accent-ink);text-underline-offset:.15em}
+.prose>p:first-of-type{font-size:1.12em;color:var(--ink)}
+ul,ol{margin:0 0 1.3rem;padding-left:1.4rem}
+li{margin:.4rem 0}
+li::marker{color:var(--faint)}
+blockquote{border-left:2px solid var(--faint);margin:1.6rem 0;
+  padding:.1rem 0 .1rem 1.1rem;color:var(--muted)}
+blockquote p{margin:.6rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem auto;max-width:12rem}
+img{max-width:100%;height:auto;border-radius:4px}
+pre,code{overflow-x:auto}
+pre{background:var(--code-bg);padding:.9rem 1rem;border-radius:8px;
+  font-size:.85em;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86em}
+p code{background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.85rem;
+  margin:0 0 1.5rem;display:block;overflow-x:auto}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+.sources{font-size:.92em}
+.sources li{margin:.3rem 0;word-break:break-all}
+
+/* archive cards */
+.editions{list-style:none;padding:0;margin:0}
+.editions li{margin:0;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.editions li:first-child{border-top:1px solid var(--line)}
+.editions a.title{font-family:var(--sans);font-weight:600;font-size:1.08rem;
+  color:var(--ink);text-decoration:none}
+.editions a.title:hover{color:var(--accent-ink)}
+.editions .meta{margin:.25rem 0 0}
+.permalink{font-family:var(--sans);font-size:.88rem;margin-top:2.5rem;
+  padding-top:1rem;border-top:1px solid var(--line)}
+.permalink a{margin-right:1.2rem}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);margin-top:1rem}
+.site-foot .inner{max-width:calc(var(--measure) + var(--rail) + 4rem);
+  margin:0 auto;padding:1.4rem 1.25rem 2.5rem;color:var(--muted);
+  font-family:var(--sans);font-size:.82rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
+.site-foot a{color:var(--muted)}
+.site-foot a:hover{color:var(--accent-ink)}
+
+/* zen / focus mode: hide chrome, keep only the words */
+body.zen .site-head .topnav,body.zen .rail,body.zen .toc-mobile,
+body.zen .site-foot,body.zen .permalink{display:none}
+body.zen .layout{padding-top:3rem}
+body.zen .controls .exit-zen{display:inline-block}
+.controls .exit-zen{display:none}
+body.zen .site-head .inner{max-width:var(--measure)}
+
+/* larger touch targets + measure on small screens */
+@media(max-width:37.5rem){
+  :root{--fs:1rem}
+  h1{font-size:1.55rem}
+  h2{font-size:1.18rem}
+  .layout{padding:1.5rem 1rem 3rem}
+  .topnav a{padding:.6rem .3rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* licensed figures (pipeline-verified local assets only, never hotlinks) */
+.edition-figure,.md-figure{margin:1.8rem 0;padding:0}
+.edition-figure img,.md-figure img{max-width:100%;height:auto;border-radius:6px;
+  display:block;margin:0 auto}
+.edition-figure figcaption{font-family:var(--sans);font-size:.82rem;
+  line-height:1.6;color:var(--muted);margin-top:.6rem}
+.edition-figure .fig-story{display:block;margin-top:.25rem}
+.edition-figure .fig-credit{display:block;margin-top:.25rem}
+.img-fallback{font-family:var(--sans);font-size:.85rem;color:var(--muted);
+  border:1px dashed var(--faint);border-radius:6px;padding:.8rem 1rem;
+  display:block}
+/* preview fixture banner: high-contrast in both themes */
+.preview-banner{font-family:var(--sans);font-size:.9rem;line-height:1.6;
+  color:var(--ink);background:var(--card);border:2px solid var(--accent);
+  border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
+/* old-vs-new framing comparison: side by side on desktop, stacked on mobile */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1.5rem}
+.compare-old,.compare-new{border:1px solid var(--line);border-radius:8px;
+  padding:1rem;font-size:.92em}
+.compare-old h4,.compare-new h4{font-family:var(--sans);font-size:.85rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  margin:0 0 .6rem}
+@media(max-width:37.5rem){.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="site-head">
+<div class="inner">
+<div><a class="brand" href="../index.html">AI Daily<small>A quiet daily reading on AI</small></a></div>
+<div class="controls" role="group" aria-label="Reading controls">
+<button id="theme-btn" type="button" aria-live="polite">Theme: Auto</button>
+<button id="fs-minus" type="button" aria-label="Decrease text size">A−</button>
+<span id="fs-label" class="meta" aria-hidden="true" style="margin:0">100%</span>
+<button id="fs-plus" type="button" aria-label="Increase text size">A+</button>
+<button id="zen-btn" class="exit-zen" type="button" aria-pressed="false">Focus</button>
+</div>
+<nav class="topnav" aria-label="Site">
+<a href="../index.html">Latest</a><a href="../archive.html">Archive</a>
+<a href="../methodology.html">Methodology</a><a href="../feed.xml">RSS</a></nav>
+</div>
+</header>
+<div class="layout">
+<main id="main">
+<div class="prose"><div class="preview-banner" role="note"><strong>Preview — test fixture, not an official edition.</strong> This page demonstrates the revised editorial structure and licensed figures on already-published public facts. It is excluded from the archive, homepage, and Atom feed.</div></div><article class="with-rail"><div class="prose">
+<p class="eyebrow">Daily edition</p>
+<h1>AI Daily — Preview: new editorial framing (test fixture)</h1>
+<p class="meta"><time>preview</time> · 5 min read · 9 source(s)</p>
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#what-changed">What changed</a></li><li><a href="#how-the-stories-connect">How the stories connect</a></li><li><a href="#sovereignty-is-now-a-procurement-feature">Sovereignty is now a procurement feature</a></li><li><a href="#the-agent-stack-moves-to-retrieval-and-audio">The agent stack moves to retrieval and audio</a></li><li><a href="#provenance-and-old-code-trust-the-bytes">Provenance and old code: trust the bytes</a></li><li><a href="#what-remains-uncertain-worth-watching">What remains uncertain / worth watching</a></li><li><a href="#framing-comparison-same-facts-old-vs-new">Framing comparison: same facts, old vs new</a></li><li><a href="#sources">Sources</a></li></ol></details>
+<h1>AI Daily — Preview: new editorial framing (test fixture)</h1>
+<p>This preview demonstrates the revised edition structure on a small set of already-published public facts. Every claim below reuses citations from the 2026-12-09 edition; no new reporting is introduced.</p>
+<h2 id="what-changed">What changed<a class="anchor" href="#what-changed" aria-label="Link to this section">¶</a></h2>
+<p>Three dated items carry this fixture. On Dec 1, 2026, Mistral&#x27;s blog feed listed Voxtral Transcribe 3, claiming state-of-the-art transcription and diarization in more than 50 languages with realtime support <a href="https://mistral.ai/news/rss">details</a>. With no date in evidence, Mistral&#x27;s Agentic Search page positions a retrieval layer that helps AI systems &quot;navigate, read, and verify information&quot; across complex sources <a href="https://mistral.ai/news/agentic-search">details</a>. And on Sept 9, 2026, Mistral&#x27;s Solutions team published lessons from modernizing 40,000 lines of Fortran with AI agents <a href="https://mistral.ai/news/legacy-code-modernization">details</a>.</p>
+<h2 id="how-the-stories-connect">How the stories connect<a class="anchor" href="#how-the-stories-connect" aria-label="Link to this section">¶</a></h2>
+<p>The transcription story and the retrieval story are both about evidence handling: Voxtral turns speech into attributable speaker turns <a href="https://mistral.ai/news/rss">details</a>, while Agentic Search navigates and verifies sources <a href="https://mistral.ai/news/agentic-search">details</a> — two halves of the same verifiability pipeline. The Fortran story connects at the governance end: 40,000 lines of legacy code can only be modernized safely with the versioned, owned, traceable prompt-and-skill practices Mistral&#x27;s Studio documents <a href="https://mistral.ai/news/manage-prompts-and-skills-in-studio">details</a>.</p>
+<h2 id="sovereignty-is-now-a-procurement-feature">Sovereignty is now a procurement feature<a class="anchor" href="#sovereignty-is-now-a-procurement-feature" aria-label="Link to this section">¶</a></h2>
+<p><strong>Concrete claim:</strong> vendors are bundling residency, models, and capacity commitments into one offer. <strong>Established fact from evidence:</strong> Anthropic&#x27;s announcements page, most recent item dated Nov 20, 2026, reports its IPO close at $83.00 per share for 1,127,000,000 shares plus a concurrent private placement <a href="https://www.anthropic.com/news/announcements">details</a>. <strong>Company claim:</strong> Mistral says it raised €3 billion in Series D to &quot;make sovereign, open-weight AI the technology frontier,&quot; with the valuation truncated in evidence <a href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier">details</a>. The same feed frames in-region inference, open models, and long-term European commitments as one package <a href="https://mistral.ai/news/regional-inference-open-models-new-compute">details</a>.</p>
+<figure class="edition-figure">
+<img src="../assets/preview-rack.jpg" alt="Front of a data-center server rack filled with servers, storage, and network gear" width="960" height="1280" loading="lazy" decoding="async" onerror="(function(el){var s=document.createElement('span');s.className='img-fallback';s.textContent=el.alt||'Image unavailable';el.replaceWith(s);})(this)">
+<figcaption><span class="fig-caption">In-region inference still runs on racks like this one: the sovereignty pitch in the stories above is about where these machines sit and who operates them, not a new kind of compute.</span> <span class="fig-story">Shown with: <a href="https://mistral.ai/news/regional-inference-open-models-new-compute">Sovereignty is now a procurement feature</a>.</span> <span class="fig-credit">Image: <a href="https://www.flickr.com/photos/vitahall/9889552146/">Aaron Hall</a> via <a href="https://commons.wikimedia.org/wiki/File:Rack_with_varoius_servers.jpg">Wikimedia Commons</a> — <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="license">CC BY-SA 2.0</a>.</span></figcaption>
+</figure>
+<p><strong>Source-backed comparison:</strong> Anthropic discloses IPO mechanics precisely (price, share count, underwriters&#x27; option) but not proceeds, venue, or use of funds <a href="https://www.anthropic.com/news/announcements">details</a>; Mistral discloses round size (€3B) and strategic intent (sovereignty) but not valuation or capacity numbers <a href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier">details</a>. Both agree that scale-up capital is secured; they measure different things (public share mechanics vs private round narrative). <strong>Practitioner consequence:</strong> expect RFPs to ask for data-residency and auditability clauses alongside benchmarks — pilot the residency paperwork now, not at renewal.</p>
+<h2 id="the-agent-stack-moves-to-retrieval-and-audio">The agent stack moves to retrieval and audio<a class="anchor" href="#the-agent-stack-moves-to-retrieval-and-audio" aria-label="Link to this section">¶</a></h2>
+<p><strong>Concrete claim:</strong> the spend is shifting from raw model swaps to verification and audio infrastructure. <strong>Company claim:</strong> Voxtral Transcribe 3 is &quot;state-of-the-art&quot; in transcription and diarization across 50+ languages <a href="https://mistral.ai/news/rss">details</a> — but the excerpt carries no error rates, so treat &quot;state-of-the-art&quot; as an unverified vendor claim until the technical deep-dive metrics can be checked. <strong>Reported finding:</strong> DeepSeek&#x27;s API update opens hosted web search, file input, and URL reading to developers, with tool calls and context assembly handled by the service <a href="https://api-docs.deepseek.com/updates">details</a>.</p>
+<figure class="edition-figure">
+<img src="../assets/preview-waveform.jpg" alt="Audio waveform overview above with a magnified close-up of the waveform below" width="911" height="667" loading="lazy" decoding="async" onerror="(function(el){var s=document.createElement('span');s.className='img-fallback';s.textContent=el.alt||'Image unavailable';el.replaceWith(s);})(this)">
+<figcaption><span class="fig-caption">What transcription models actually see: a full utterance waveform (top) and a magnified segment (bottom) — the level at which diarization must separate speakers.</span> <span class="fig-story">Shown with: <a href="https://mistral.ai/news/rss">The agent stack moves to retrieval and audio</a>.</span> <span class="fig-credit">Image: Ktmartin via <a href="https://commons.wikimedia.org/wiki/File:Audio_Waveform_and_Close-up.jpg">Wikimedia Commons</a> — <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</span></figcaption>
+</figure>
+<p><strong>Source-backed comparison:</strong> Mistral&#x27;s transcription claim is a quality assertion without numbers in evidence <a href="https://mistral.ai/news/rss">details</a>; DeepSeek&#x27;s update is a mechanism disclosure (parameters enabling hosted features) without quality numbers either <a href="https://api-docs.deepseek.com/updates">details</a>. They agree on direction (less glue code for builders) and both withhold the metric that would let you choose: accuracy on your distribution. <strong>Practitioner consequence:</strong> benchmark diarization on your own overlapping speech and measure hosted-retrieval recall on your own corpus before committing; defer volume pricing until those numbers exist.</p>
+<h2 id="provenance-and-old-code-trust-the-bytes">Provenance and old code: trust the bytes<a class="anchor" href="#provenance-and-old-code-trust-the-bytes" aria-label="Link to this section">¶</a></h2>
+<p><strong>Concrete claim:</strong> buyers are paying for answers that can show their work. <strong>Reported finding from evidence:</strong> as of 2026-12-07, <code>sai2fast/zword</code> trends with 1,652 stars as a reverse-engineering engine for AI agents whose &quot;every answer is backed by the original bytes&quot; <a href="https://github.com/sai2fast/zword">details</a>. Star count is a popularity proxy, not a quality endorsement. <strong>Expert opinion vs established fact:</strong> the Sept 9, 2026 Fortran case study (40,000 lines, named authors) is established; its lessons remain the authors&#x27; reported experience until the full case data is reviewed <a href="https://mistral.ai/news/legacy-code-modernization">details</a>.</p>
+<figure class="edition-figure">
+<img src="../assets/preview-punch-card.png" alt="Front of a blue IBM-style punched card printed with digits, letters, and special characters" width="1280" height="576" loading="lazy" decoding="async" onerror="(function(el){var s=document.createElement('span');s.className='img-fallback';s.textContent=el.alt||'Image unavailable';el.replaceWith(s);})(this)">
+<figcaption><span class="fig-caption">The medium Fortran outlived: an IBM-style punched card carrying the EBCDIC character set — a reminder of how much undocumented context modernization agents must reconstruct.</span> <span class="fig-story">Shown with: <a href="https://mistral.ai/news/legacy-code-modernization">Provenance and old code: trust the bytes</a>.</span> <span class="fig-credit">Image: Gwern (original); ArnoldReinhold (horizontal version) via <a href="https://commons.wikimedia.org/wiki/File:Blue-punch-card-front-horiz.png">Wikimedia Commons</a> — <a href="https://commons.wikimedia.org/wiki/File:Blue-punch-card-front-horiz.png" rel="license">Public domain</a>.</span></figcaption>
+</figure>
+<p><strong>Source-backed comparison:</strong> <code>zword</code> grounds answers in original binary bytes <a href="https://github.com/sai2fast/zword">details</a>; the Fortran work grounds modernization advice in a concrete 40,000-line codebase <a href="https://mistral.ai/news/legacy-code-modernization">details</a>. Both point the same way — verifiable grounding beats asserted capability — but on different artifacts (binaries vs legacy source). <strong>Practitioner consequence:</strong> assign agents first to comprehension and test-harness generation with human review gates; pilot <code>zword</code>-style byte-grounded tooling on your own binaries before trusting it in incident response.</p>
+<h2 id="what-remains-uncertain-worth-watching">What remains uncertain / worth watching<a class="anchor" href="#what-remains-uncertain-worth-watching" aria-label="Link to this section">¶</a></h2>
+</ul>
+<li>Voxtral&#x27;s &quot;state-of-the-art&quot; label: awaiting word-error and diarization-error rates from the deep-dive <a href="https://mistral.ai/news/rss">details</a>. Watch for the multilingual normalizer evaluation.</li>
+<li>Mistral&#x27;s €3B round: valuation, close date, and capacity commitments are not in evidence <a href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier">details</a>. Watch for filings or capacity disclosures.</li>
+<li>Agentic Search scope: the evidence sentence truncates, so the full capability list is unknown <a href="https://mistral.ai/news/agentic-search">details</a>. Watch for documentation with evaluation numbers.</li>
+<li>Fortran lessons: no migration success metrics or defect rates in the excerpt <a href="https://mistral.ai/news/legacy-code-modernization">details</a>. Watch for the full case study with before/after data.</li>
+</ul>
+<h2 id="framing-comparison-same-facts-old-vs-new">Framing comparison: same facts, old vs new<a class="anchor" href="#framing-comparison-same-facts-old-vs-new" aria-label="Link to this section">¶</a></h2>
+<p>The same Voxtral facts (Dec 1, 2026 listing; 50+ languages; &quot;state-of-the-art&quot; claim; no metrics in excerpt; <a href="https://mistral.ai/news/rss">details</a>) written two ways:</p>
+<div class="compare"><div class="compare-old"><h4>Old-style framing (illustrative baseline)</h4><p><strong>Why it matters:</strong> Transcription is game-changing for global teams. With state-of-the-art AI, businesses everywhere can unlock new productivity and transform how they work. <a href="https://mistral.ai/news/rss">details</a>.</p><p><em>Generic takeaway, hype adjective, no decision, no caveat.</em></p></div><div class="compare-new"><h4>New framing (same facts)</h4><p><strong>What to do:</strong> defer volume pricing until diarization error rates on <em>your own</em> overlapping speech are measured: the Dec 1, 2026 listing claims state-of-the-art quality across 50+ languages but carries no error rates in evidence (<a href="https://mistral.ai/news/rss">details</a>). Pilot on meetings audio first; watch for the deep-dive metrics.</p><p><em>Specific decision, named missing evidence, dated claim.</em></p></div></div>
+<h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">¶</a></h2>
+</ul>
+<li><a href="https://www.anthropic.com/news/announcements">https://www.anthropic.com/news/announcements</a></li>
+<li><a href="https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier">https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier</a></li>
+<li><a href="https://mistral.ai/news/regional-inference-open-models-new-compute">https://mistral.ai/news/regional-inference-open-models-new-compute</a></li>
+<li><a href="https://mistral.ai/news/rss">https://mistral.ai/news/rss</a></li>
+<li><a href="https://mistral.ai/news/agentic-search">https://mistral.ai/news/agentic-search</a></li>
+<li><a href="https://api-docs.deepseek.com/updates">https://api-docs.deepseek.com/updates</a></li>
+<li><a href="https://github.com/sai2fast/zword">https://github.com/sai2fast/zword</a></li>
+<li><a href="https://mistral.ai/news/legacy-code-modernization">https://mistral.ai/news/legacy-code-modernization</a></li>
+<li><a href="https://mistral.ai/news/manage-prompts-and-skills-in-studio">https://mistral.ai/news/manage-prompts-and-skills-in-studio</a></li>
+</ul>
+</div>
+<aside class="rail" aria-label="Table of contents"><div class="sticky"><h2>On this page</h2><ol><li><a href="#what-changed">What changed</a></li><li><a href="#how-the-stories-connect">How the stories connect</a></li><li><a href="#sovereignty-is-now-a-procurement-feature">Sovereignty is now a procurement feature</a></li><li><a href="#the-agent-stack-moves-to-retrieval-and-audio">The agent stack moves to retrieval and audio</a></li><li><a href="#provenance-and-old-code-trust-the-bytes">Provenance and old code: trust the bytes</a></li><li><a href="#what-remains-uncertain-worth-watching">What remains uncertain / worth watching</a></li><li><a href="#framing-comparison-same-facts-old-vs-new">Framing comparison: same facts, old vs new</a></li><li><a href="#sources">Sources</a></li></ol><p>preview · 5 min read</p></div></aside>
+</article>
+</main>
+</div>
+<footer class="site-foot"><div class="inner">
+<span>AI Daily · autonomous editorial agent (muse-spark-1.3-contributor)</span>
+<span>Sources linked inline · <a href="../methodology.html">Methodology</a></span>
+<span>All source material belongs to its publishers.</span>
+</div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function themeLabel(m){return m==="light"?"Light":m==="dark"?"Dark":"Auto";}
+  function applyTheme(m){
+    if(m==="light"||m==="dark"){root.setAttribute("data-theme",m);}
+    else{root.removeAttribute("data-theme");}
+    var b=document.getElementById("theme-btn");
+    if(b){b.textContent="Theme: "+themeLabel(m);}
+    try{localStorage.setItem("aidaily-theme",m);}catch(e){}
+  }
+  var mode="auto";
+  try{mode=localStorage.getItem("aidaily-theme")||"auto";}catch(e){}
+  applyTheme(mode);
+  var tb=document.getElementById("theme-btn");
+  if(tb){tb.addEventListener("click",function(){
+    mode=mode==="auto"?"light":mode==="light"?"dark":"auto";
+    applyTheme(mode);
+  });}
+  var size=100;
+  try{size=parseInt(localStorage.getItem("aidaily-fs")||"100",10)||100;}catch(e){}
+  function applySize(){
+    root.style.setProperty("--fs",(1.075*size/100).toFixed(3)+"rem");
+    var l=document.getElementById("fs-label");
+    if(l){l.textContent=size+"%";}
+    try{localStorage.setItem("aidaily-fs",String(size));}catch(e){}
+  }
+  applySize();
+  var minus=document.getElementById("fs-minus"),plus=document.getElementById("fs-plus");
+  if(minus){minus.addEventListener("click",function(){size=Math.max(85,size-5);applySize();});}
+  if(plus){plus.addEventListener("click",function(){size=Math.min(135,size+5);applySize();});}
+  var zb=document.getElementById("zen-btn");
+  if(zb){zb.addEventListener("click",function(){
+    var on=document.body.classList.toggle("zen");
+    zb.textContent=on?"Exit focus":"Focus";
+    zb.setAttribute("aria-pressed",on?"true":"false");
+  });}
+  var bar=document.getElementById("progress");
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(bar){bar.style.width=p+"%";}
+  }
+  document.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
