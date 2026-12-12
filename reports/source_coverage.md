@@ -1,8 +1,8 @@
 # Source coverage report
 
-Generated: 2026-12-09T12:40:18+00:00
-Collection window: items dated since 2026-12-06 (undated listing items kept)
-Items collected: 23 (raw) -> 14 (deduped)
+Generated: 2026-12-12T07:00:05+00:00
+Collection window: items dated since 2026-12-09 (undated listing items kept)
+Items collected: 24 (raw) -> 15 (deduped)
 
 ## Working sources (31)
 
@@ -12,7 +12,7 @@ Items collected: 23 (raw) -> 14 (deduped)
 - **DeepSeek** [lab, html_list]: 10 fetched, 10 kept, avg 727 chars, 0% with dates
 - **Dwarkesh Podcast** [podcast, rss]: 20 fetched, 0 kept, avg 0 chars, 0% with dates
 - **Epoch AI** [academic, rss]: 50 fetched, 0 kept, avg 0 chars, 0% with dates
-- **GitHub Trending** [community, github_trending]: 15 fetched, 2 kept, avg 145 chars, 100% with dates
+- **GitHub Trending** [community, github_trending]: 15 fetched, 3 kept, avg 205 chars, 100% with dates
 - **Google DeepMind** [lab, rss]: 60 fetched, 0 kept, avg 0 chars, 0% with dates
 - **Google DeepMind Podcast** [podcast, html_list]: 1 fetched, 1 kept, avg 900 chars, 0% with dates
 - **Hacker News** [community, hn]: 7 fetched, 0 kept, avg 0 chars, 0% with dates

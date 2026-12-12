@@ -1,1 +1,100 @@
-{}
+{
+  "10310c209328b333": {
+    "source": "Anthropic",
+    "title": "Announcements",
+    "url": "https://www.anthropic.com/news/announcements",
+    "published": null,
+    "hash": "6eca10a330a8ba74"
+  },
+  "94cadd3b5f06d67b": {
+    "source": "Anthropic",
+    "title": "Features",
+    "url": "https://www.anthropic.com/news/features",
+    "published": null,
+    "hash": "67fdc17a7783e8d5"
+  },
+  "d0a8e526bbaedef2": {
+    "source": "Mistral AI",
+    "title": "Mistral Blog",
+    "url": "https://mistral.ai/news/rss",
+    "published": null,
+    "hash": "242dcd30e92e3ae1"
+  },
+  "cbc158125a42359f": {
+    "source": "Mistral AI",
+    "title": "CompanyMistral and Mozilla are bringing open, private and multilingual AI to your web browserMozilla and Mistral are partnering to bring open, private and multilingual AI to Firefox Smart Window.Septe",
+    "url": "https://mistral.ai/news/mistral-x-mozilla",
+    "published": null,
+    "hash": "dd1bb26aab5a3752"
+  },
+  "6abccdf70fceea64": {
+    "source": "Mistral AI",
+    "title": "SolutionsModernizing complex legacy code with AI agents.Lessons from 40,000 lines of Fortran.September 9, 2026By Carlo Antonio Patti & Rasul Alakbarli",
+    "url": "https://mistral.ai/news/legacy-code-modernization",
+    "published": null,
+    "hash": "732ff6f095bdc34f"
+  },
+  "55085dd14800ed83": {
+    "source": "Mistral AI",
+    "title": "CompanyMistral raises €3B to make sovereign, open-weight AI the technology frontierMistral today announced that it has raised €3 billion in a Series D funding round at a post-money valuation of more t",
+    "url": "https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier",
+    "published": null,
+    "hash": "a6da5deab13c8efe"
+  },
+  "c4718f6f117e3994": {
+    "source": "Mistral AI",
+    "title": "ProductAgentic Search. More accurate and efficient results from your AI systems.The retrieval layer that helps AI systems navigate, read, and verify information inside and across even the most complex",
+    "url": "https://mistral.ai/news/agentic-search",
+    "published": null,
+    "hash": "527a91374c97d71d"
+  },
+  "a734d8d7fbb5ec04": {
+    "source": "Mistral AI",
+    "title": "CompanyIn-region inference, open models, and new European infrastructure for sovereign AI.Mistral is bringing together the inference infrastructure, open models, and long-term commitments Europe needs",
+    "url": "https://mistral.ai/news/regional-inference-open-models-new-compute",
+    "published": null,
+    "hash": "f7c481b90aeb5d0c"
+  },
+  "c829f7bdab40bfe5": {
+    "source": "Mistral AI",
+    "title": "ProductYour Prompts and Skills need a system of record.Studio gives AI prompts & skills a system of record—versioned, owned, and traceable.July 9, 2026By Mistral",
+    "url": "https://mistral.ai/news/manage-prompts-and-skills-in-studio",
+    "published": null,
+    "hash": "b2c7959294313191"
+  },
+  "6b398ac7c77d15ba": {
+    "source": "Mistral AI",
+    "title": "ProductVibe gets to work.The unified agent for long-horizon productivity and coding, launching with Work and Code modes. Plus, a new Vibe VS Code extension.May 28, 2026By Mistral",
+    "url": "https://mistral.ai/news/vibe-agent",
+    "published": null,
+    "hash": "ef7a143bc9b13092"
+  },
+  "0c40ed3c4c6f3528": {
+    "source": "DeepSeek",
+    "title": "Releasing the full suite of application APIs ​",
+    "url": "https://api-docs.deepseek.com/updates",
+    "published": null,
+    "hash": "32ae93e5a9fa0cf4"
+  },
+  "cf4374bf242f174f": {
+    "source": "Google DeepMind Podcast",
+    "title": "Google DeepMind: The Podcast — Google DeepMind",
+    "url": "https://deepmind.google/discover/the-podcast",
+    "published": null,
+    "hash": "be6e68d08d8ea10f"
+  },
+  "b82687fcf3ac6308": {
+    "source": "GitHub Trending",
+    "title": "RitOnchain/awesome-claude-trading (★2489)",
+    "url": "https://github.com/RitOnchain/awesome-claude-trading",
+    "published": "2026-12-08T10:52:45+00:00",
+    "hash": "d3365b933b417b29"
+  },
+  "ae05a11d1954135d": {
+    "source": "GitHub Trending",
+    "title": "sai2fast/zword (★1652)",
+    "url": "https://github.com/sai2fast/zword",
+    "published": "2026-12-07T06:58:03+00:00",
+    "hash": "e148133642bbcb15"
+  }
+}

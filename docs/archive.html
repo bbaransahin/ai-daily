@@ -174,6 +174,30 @@ body.zen .site-head .inner{max-width:var(--measure)}
   .topnav a{padding:.6rem .3rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* licensed figures (pipeline-verified local assets only, never hotlinks) */
+.edition-figure,.md-figure{margin:1.8rem 0;padding:0}
+.edition-figure img,.md-figure img{max-width:100%;height:auto;border-radius:6px;
+  display:block;margin:0 auto}
+.edition-figure figcaption{font-family:var(--sans);font-size:.82rem;
+  line-height:1.6;color:var(--muted);margin-top:.6rem}
+.edition-figure .fig-story{display:block;margin-top:.25rem}
+.edition-figure .fig-credit{display:block;margin-top:.25rem}
+.img-fallback{font-family:var(--sans);font-size:.85rem;color:var(--muted);
+  border:1px dashed var(--faint);border-radius:6px;padding:.8rem 1rem;
+  display:block}
+/* preview fixture banner: high-contrast in both themes */
+.preview-banner{font-family:var(--sans);font-size:.9rem;line-height:1.6;
+  color:var(--ink);background:var(--card);border:2px solid var(--accent);
+  border-radius:8px;padding:.9rem 1.1rem;margin:0 0 2rem}
+/* old-vs-new framing comparison: side by side on desktop, stacked on mobile */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1.5rem}
+.compare-old,.compare-new{border:1px solid var(--line);border-radius:8px;
+  padding:1rem;font-size:.92em}
+.compare-old h4,.compare-new h4{font-family:var(--sans);font-size:.85rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  margin:0 0 .6rem}
+@media(max-width:37.5rem){.compare{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -196,7 +220,7 @@ body.zen .site-head .inner{max-width:var(--measure)}
 </header>
 <div class="layout">
 <main id="main">
-<div class="prose"><p class="eyebrow">Browse</p><h1>Archive</h1><p class="meta">3 edition(s), newest first.</p><ul class="editions"><li><a class="title" href="posts/2026-12-09-ai-daily.html">AI Daily — 2026-12-09</a><p class="meta">2026-12-09 · 14 min read · 60 source(s)</p></li><li><a class="title" href="posts/2026-12-06-ai-daily.html">AI Daily — 2026-12-06</a><p class="meta">2026-12-06 · 14 min read · 61 source(s)</p></li><li><a class="title" href="posts/2026-12-01-ai-daily.html">AI Daily — 2026-12-01</a><p class="meta">2026-12-01 · 20 min read · 89 source(s)</p></li></ul></div>
+<div class="prose"><p class="eyebrow">Browse</p><h1>Archive</h1><p class="meta">4 edition(s), newest first.</p><ul class="editions"><li><a class="title" href="posts/2026-12-12-ai-daily.html">AI Daily — 2026-12-12</a><p class="meta">2026-12-12 · 12 min read · 36 source(s)</p></li><li><a class="title" href="posts/2026-12-09-ai-daily.html">AI Daily — 2026-12-09</a><p class="meta">2026-12-09 · 14 min read · 60 source(s)</p></li><li><a class="title" href="posts/2026-12-06-ai-daily.html">AI Daily — 2026-12-06</a><p class="meta">2026-12-06 · 14 min read · 61 source(s)</p></li><li><a class="title" href="posts/2026-12-01-ai-daily.html">AI Daily — 2026-12-01</a><p class="meta">2026-12-01 · 20 min read · 89 source(s)</p></li></ul></div>
 </main>
 </div>
 <footer class="site-foot"><div class="inner">
